@@ -1,0 +1,1 @@
+Place static assets (images, css, js) here. Bootstrap and Chart.js loaded from CDN.

@@ -1,0 +1,35 @@
+{% extends 'inventory_app/base.html' %}
+{% block content %}
+<h1>Smart Dashboard</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card p-3"><h5>Total Suppliers</h5><h3 id="suppliers">{{ total_suppliers }}</h3></div></div>
+  <div class="col-md-3"><div class="card p-3"><h5>Total Materials</h5><h3 id="materials">{{ total_materials }}</h3></div></div>
+  <div class="col-md-3"><div class="card p-3"><h5>Low Stock Items</h5><h3 id="lowstock">{{ low_stock }}</h3></div></div>
+  <div class="col-md-3"><div class="card p-3"><h5>Pending POs</h5><h3 id="pending">{{ pending_pos }}</h3></div></div>
+</div>
+<div class="row">
+  <div class="col-md-8"><canvas id="materialChart" height="120"></canvas></div>
+  <div class="col-md-4">
+    <h5>Quick Actions</h5>
+    <a href="/materials/" class="btn btn-primary mb-2">View Materials</a><br>
+    <a href="/export/materials/csv/" class="btn btn-secondary">Export Materials CSV</a>
+  </div>
+</div>
+<script>
+async function loadChart(){
+  const res = await fetch('/api/summary/');
+  const json = await res.json();
+  const data = json.data;
+  // sample chart data using summary
+  const ctx = document.getElementById('materialChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Total Materials','Low Stock','Pending POs','Suppliers'],
+      datasets:[{data:[data.total_materials, data.low_stock, data.pending_pos, data.total_suppliers]}]
+    }
+  });
+}
+loadChart();
+</script>
+{% endblock %}

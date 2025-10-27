@@ -1,0 +1,9 @@
+{% extends 'inventory_app/base.html' %}
+{% block content %}
+<h1>Create Purchase Order</h1>
+<form method="post">{% csrf_token %}
+  <div class="mb-3"><label>PO Number</label><input class="form-control" name="po_number" required></div>
+  <div class="mb-3"><label>Supplier</label><select class="form-control" name="supplier">{% for s in suppliers %}<option value='{{ s.id }}'>{{ s.name }}</option>{% endfor %}</select></div>
+  <button class="btn btn-primary">Create</button>
+</form>
+{% endblock %}

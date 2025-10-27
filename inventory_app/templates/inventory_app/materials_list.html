@@ -1,0 +1,14 @@
+{% extends 'inventory_app/base.html' %}
+{% block content %}
+<h1>Materials</h1>
+<a href="/dashboard/" class="btn btn-sm btn-outline-secondary mb-2">Back to Dashboard</a>
+<a href="/export/materials/csv/" class="btn btn-sm btn-success mb-2">Export CSV</a>
+<table class="table table-striped">
+  <thead><tr><th>SKU</th><th>Name</th><th>Supplier</th><th>Qty</th><th>Reorder</th></tr></thead>
+  <tbody>
+    {% for m in materials %}
+    <tr><td>{{ m.sku }}</td><td>{{ m.name }}</td><td>{{ m.supplier.name if m.supplier else '' }}</td><td>{{ m.quantity }}</td><td>{{ m.reorder_level }}</td></tr>
+    {% empty %}<tr><td colspan="5">No materials yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}
